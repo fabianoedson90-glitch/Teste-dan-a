@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Animação de Duas Pessoas Dançando</title>
+<style>
+  body {
+    cursor: none;
+    margin: 0;
+    height: 100vh;
+    /* Skybox estilo Roblox 2006 */
+    background: linear-gradient(#6db2ff 0%, #90c8ff 40%, #d9ecff 70%, #ffffff 100%);
+    image-rendering: pixelated;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .palco {
+    position: relative;
+    width: 400px;
+    height: 300px;
+  }
+
+  .pessoa {
+    position: absolute;
+    width: 60px;
+    height: 120px;
+    background: #fff;
+    border-radius: 20px;
+    transform-origin: bottom center;
+    animation: none;
+  }
+
+  .p1 {
+    left: 80px;
+    animation-delay: 0s;
+  }
+
+  .p2 {
+    right: 80px;
+    animation-delay: 0.4s;
+  }
+
+  /* Cabeça */
+  .pessoa::before {
+    content: "";
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 12px 0 0 #000 inset; /* sorriso */
+}
+
+  @keyframes dancar {
+    0% { transform: rotate(-15deg) scale(1); }
+    100% { transform: rotate(15deg) scale(1.05); }
+  }
+  /* Cursor Roblox 2007 */
+  #cursorVerde {
+    position: fixed;
+    width: 20px;
+    height: 30px;
+    pointer-events: none;
+    z-index: 9999;
+    image-rendering: pixelated;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="30"><polygon points="0,0 12,10 8,10 18,30 12,30 4,14 4,20 0,20" fill="white" stroke="black" stroke-width="1"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+</style>
+</head>
+<body>
+  <div id="cursorVerde"></div>
+  <div class="palco">
+    <div class="pessoa p1"></div>
+    <div class="pessoa p2"></div>
+  </div>
+  <script>
+    const pessoas = document.querySelectorAll('.pessoa');
+
+    document.addEventListener('mousemove', (e) => {
+      pessoas.forEach((p) => {
+        const rect = p.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        const ang = Math.atan2(e.clientY - cy, e.clientX - cx);
+        const deg = ang * (180 / Math.PI);
+
+        p.style.transform = `translateY(0) rotate(${deg}deg)`;
+      });
+    });
+    const cursor = document.getElementById('cursorVerde');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
